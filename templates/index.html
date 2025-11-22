@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <form action="/getWeather" method="POST">
+                Location
+                <input type="text" name="city">
+                <button type="submit" value="submit">Submit</button>
+        </form>
+        {%if data and data.country_code and data.temp %}
+            <h1>{{data.location}}</h1>
+            <p>Country code: {{data.country_code}}</p>
+            <p>Temperature: {{data.temp}}</p>
+        {%else%}
+            <p>{{error}}</p>
+        {%endif%}
+    </body>
+</html>
